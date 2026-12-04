@@ -1,44 +1,26 @@
 class Solution {
 public:
     vector<int> sortArrayByParityII(vector<int>& nums) {
-        
-        int n = nums.size();
 
-        vector<int> e;
-        vector<int> o;
+        int i = 0;
+        int j = 1;
 
-        int k=0;
-
-        while(k<n)
+        while(i < nums.size() && j < nums.size())
         {
-            if(nums[k]%2==0)
+            if(nums[i] % 2 == 0)
             {
-                e.push_back(nums[k]);
+                i += 2;
             }
-            else if(nums[k]%2!=0)
+            else if(nums[j] % 2 != 0)
             {
-                o.push_back(nums[k]);
+                j += 2;
             }
-
-            k++;
-        }
-
-        k=0;
-        int i=0;int j=0;
-
-        while(k<n)
-        {
-            if(k%2==0)
+            else
             {
-                nums[k]=e[i];
-                i++;
+                swap(nums[i], nums[j]);
+                i += 2;
+                j += 2;
             }
-            else if(k%2!=0)
-            {
-                nums[k]=o[j];
-                j++;
-            }
-            k++;
         }
 
         return nums;
